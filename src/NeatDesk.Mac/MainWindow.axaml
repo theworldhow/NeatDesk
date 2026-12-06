@@ -1,0 +1,253 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:NeatDesk.Mac.ViewModels"
+        x:Class="NeatDesk.Mac.MainWindow"
+        x:DataType="vm:MainViewModel"
+        x:Name="Root"
+        Title="NeatDesk" Width="1040" Height="680" MinWidth="760" MinHeight="480"
+        WindowStartupLocation="CenterScreen" Background="#F5F6F8" FontSize="13"
+        Icon="avares://NeatDesk/Assets/NeatDesk.ico">
+    <Window.Styles>
+        <Style Selector="Button.btn">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Foreground" Value="#1F2937" />
+            <Setter Property="BorderBrush" Value="#D1D5DB" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.btn:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#F3F4F6" />
+            <Setter Property="BorderBrush" Value="#C4C9D1" />
+        </Style>
+        <Style Selector="Button.btn:disabled /template/ ContentPresenter">
+            <Setter Property="Opacity" Value="0.45" />
+            <Setter Property="Background" Value="White" />
+        </Style>
+        <Style Selector="Button.primary">
+            <Setter Property="Background" Value="#2563EB" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="BorderBrush" Value="#2563EB" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1D4ED8" />
+            <Setter Property="BorderBrush" Value="#1D4ED8" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.primary:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="#2563EB" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.link">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="#2563EB" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.link:disabled /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="#6B7280" />
+        </Style>
+        <Style Selector="Button.link:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#E8EEFD" />
+            <Setter Property="Foreground" Value="#1D4ED8" />
+        </Style>
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#E5E7EB" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+        </Style>
+        <Style Selector="TextBlock.label">
+            <Setter Property="Foreground" Value="#6B7280" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+        <Style Selector="TextBlock.big">
+            <Setter Property="FontSize" Value="20" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#111827" />
+        </Style>
+        <Style Selector="Grid.scrim">
+            <Setter Property="Background" Value="#66111827" />
+        </Style>
+        <Style Selector="DataGridColumnHeader">
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#374151" />
+            <Setter Property="Background" Value="#F9FAFB" />
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <Grid Margin="20" RowDefinitions="Auto,Auto,Auto,*,Auto">
+
+            <!-- Folder and the primary buttons -->
+            <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto">
+                <Button Grid.Column="0" Classes="btn" Content="Select Folder…" Command="{Binding SelectFolderCommand}" />
+                <Button Grid.Column="1" Classes="link" Margin="8,0" HorizontalAlignment="Left"
+                        Foreground="#374151" Command="{Binding RevealFolderCommand}"
+                        ToolTip.Tip="Show in Finder">
+                    <TextBlock Text="{Binding FolderText}" TextTrimming="CharacterEllipsis" />
+                </Button>
+                <Button Grid.Column="2" Classes="btn" Content="Analyze" Margin="0,0,8,0" Command="{Binding AnalyzeCommand}" />
+                <Button Grid.Column="3" Classes="btn primary" Content="Organize" Command="{Binding OrganizeCommand}" />
+                <Button Grid.Column="4" Classes="link" Content="History" Margin="12,0,0,0" Command="{Binding ToggleHistoryCommand}" />
+                <Button Grid.Column="5" Classes="link" Content="Settings" Command="{Binding ToggleSettingsCommand}" />
+            </Grid>
+
+            <!-- Scores and analytics -->
+            <Border Grid.Row="1" Classes="card" Margin="0,16,0,0" Padding="18,14">
+                <Grid ColumnDefinitions="Auto,Auto,*">
+                    <StackPanel Grid.Column="0" Margin="0,0,36,0">
+                        <TextBlock Classes="label" Text="Organization score" />
+                        <TextBlock Classes="big" Text="{Binding ScoreText}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="0,0,36,0">
+                        <TextBlock Classes="label" Text="Clutter" />
+                        <TextBlock Classes="big" Text="{Binding ClutterText}" />
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right"
+                               Foreground="#4B5563" TextTrimming="CharacterEllipsis" Text="{Binding SummaryText}" />
+                </Grid>
+            </Border>
+
+            <!-- Search and filter -->
+            <Grid Grid.Row="2" Margin="0,14,0,8" ColumnDefinitions="280,Auto,*">
+                <TextBox Grid.Column="0" Watermark="Search files, folders or reasons" Text="{Binding SearchText}" />
+                <ComboBox Grid.Column="1" Margin="10,0,0,0" MinWidth="180"
+                          ItemsSource="{Binding Categories}" SelectedItem="{Binding SelectedCategory}" />
+            </Grid>
+
+            <!-- Preview -->
+            <Border Grid.Row="3" Classes="card" ClipToBounds="True">
+                <Grid>
+                    <DataGrid ItemsSource="{Binding PreviewItems}" IsReadOnly="True" AutoGenerateColumns="False"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#F0F1F3" BorderThickness="0" Background="White"
+                              RowHeight="30" CanUserResizeColumns="True" CanUserSortColumns="True"
+                              SelectionMode="Single" IsVisible="{Binding !ShowEmpty}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="File" Binding="{Binding Name}" Width="3*" x:DataType="vm:PreviewItem" />
+                            <DataGridTextColumn Header="Goes to" Binding="{Binding GoesTo}" Width="2*" x:DataType="vm:PreviewItem" />
+                            <DataGridTextColumn Header="Why" Binding="{Binding Reason}" Width="3*" x:DataType="vm:PreviewItem" />
+                            <DataGridTextColumn Header="Size" Binding="{Binding SizeText}" Width="90" x:DataType="vm:PreviewItem" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Text="{Binding EmptyText}" Foreground="#6B7280" FontSize="14" TextWrapping="Wrap"
+                               TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40"
+                               IsVisible="{Binding ShowEmpty}" />
+                </Grid>
+            </Border>
+
+            <!-- Status, progress, undo -->
+            <Grid Grid.Row="4" Margin="0,12,0,0" ColumnDefinitions="*,Auto,Auto,Auto">
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" Foreground="#374151"
+                           TextTrimming="CharacterEllipsis" Text="{Binding StatusText}" ToolTip.Tip="{Binding StatusText}" />
+                <ProgressBar Grid.Column="1" Width="180" Height="8" MinHeight="8" Margin="12,0" VerticalAlignment="Center"
+                             Maximum="{Binding ProgressMax}" Value="{Binding ProgressValue}" IsVisible="{Binding IsBusy}" />
+                <Button Grid.Column="2" Classes="btn" Content="Cancel" Margin="0,0,8,0"
+                        Command="{Binding CancelCommand}" IsVisible="{Binding IsBusy}" />
+                <Button Grid.Column="3" Classes="btn" Content="Undo" Command="{Binding UndoLastCommand}"
+                        ToolTip.Tip="Put back everything from the most recent Organize" />
+            </Grid>
+        </Grid>
+
+        <!-- History panel -->
+        <Grid Classes="scrim" IsVisible="{Binding IsHistoryOpen}">
+            <Border Classes="card" Width="640" MaxHeight="520" Padding="22"
+                    HorizontalAlignment="Center" VerticalAlignment="Center">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Classes="big" Text="History" />
+                    <TextBlock DockPanel.Dock="Top" Classes="label" Margin="0,4,0,12"
+                               Text="Every Organize is recorded. Restore puts its files back where they were." />
+                    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                        <Button Classes="btn" Content="Restore all" Margin="0,0,8,0" Command="{Binding RestoreAllCommand}" />
+                        <Button Classes="btn primary" Content="Close" Command="{Binding ToggleHistoryCommand}" />
+                    </StackPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel>
+                            <TextBlock Classes="label" Text="Nothing organized yet." Margin="0,8"
+                                       IsVisible="{Binding !Sessions.Count}" />
+                            <ItemsControl ItemsSource="{Binding Sessions}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:SessionRow">
+                                        <Border BorderBrush="#F0F1F3" BorderThickness="0,0,0,1" Padding="0,8">
+                                            <Grid ColumnDefinitions="*,Auto">
+                                                <StackPanel>
+                                                    <TextBlock FontWeight="SemiBold" Text="{Binding When}" />
+                                                    <TextBlock Foreground="#4B5563" TextTrimming="CharacterEllipsis"
+                                                               Text="{Binding Folder}" ToolTip.Tip="{Binding Folder}" />
+                                                    <TextBlock Classes="label" Text="{Binding Summary}" />
+                                                </StackPanel>
+                                                <Button Grid.Column="1" Classes="btn" Content="Restore" Margin="12,0,0,0"
+                                                        IsVisible="{Binding CanRestore}"
+                                                        Command="{Binding #Root.((vm:MainViewModel)DataContext).RestoreSessionCommand}"
+                                                        CommandParameter="{Binding}" />
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Settings panel -->
+        <Grid Classes="scrim" IsVisible="{Binding IsSettingsOpen}">
+            <Border Classes="card" Width="460" Padding="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Classes="big" Text="Settings" />
+                    <CheckBox Margin="0,16,0,0" IsChecked="{Binding GroupBySubject}" Content="Group related files by subject" />
+                    <TextBlock Classes="label" Margin="0,6,0,0" TextWrapping="Wrap"
+                               Text="Files that share a distinctive word in their names (for example a project name) go into one folder named after it, whatever their type." />
+                    <TextBlock Margin="0,16,0,6" Text="Group photos, screenshots and videos by date" />
+                    <ComboBox ItemsSource="{Binding DateGroupingOptions}" SelectedIndex="{Binding DateGroupingIndex}"
+                              HorizontalAlignment="Stretch" />
+                    <TextBlock Margin="0,18,0,6" Text="Classification rules" />
+                    <Button Classes="btn" Content="Open rules file" HorizontalAlignment="Left" Command="{Binding OpenRulesCommand}" />
+                    <TextBlock Classes="label" Margin="0,6,0,0" TextWrapping="Wrap"
+                               Text="Edit keywords and file types, save, then restart NeatDesk." />
+                    <TextBlock Classes="label" Margin="0,16,0,0" TextWrapping="Wrap" Text="{Binding DataFolderText}" />
+                    <Button Classes="btn primary" Content="Close" HorizontalAlignment="Right" Margin="0,18,0,0"
+                            Command="{Binding ToggleSettingsCommand}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Restore-all confirmation -->
+        <Grid Classes="scrim" IsVisible="{Binding IsConfirmRestoreAllOpen}">
+            <Border Classes="card" Width="420" Padding="22" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Classes="big" Text="Restore all?" />
+                    <TextBlock Margin="0,10,0,0" TextWrapping="Wrap"
+                               Text="Put back every file NeatDesk has ever moved, across all sessions?" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+                        <Button Classes="btn" Content="Cancel" Margin="0,0,8,0" Command="{Binding CancelRestoreAllCommand}" />
+                        <Button Classes="btn primary" Content="Restore all" Command="{Binding ConfirmRestoreAllCommand}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- About -->
+        <Grid Classes="scrim" IsVisible="{Binding IsAboutOpen}">
+            <Border Classes="card" Width="380" Padding="26" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <StackPanel HorizontalAlignment="Center" Spacing="6">
+                    <Image Source="avares://NeatDesk/Assets/icon-256.png" Width="80" Height="80" />
+                    <TextBlock Classes="big" Text="NeatDesk" HorizontalAlignment="Center" />
+                    <TextBlock Classes="label" Text="{Binding VersionText}" HorizontalAlignment="Center" />
+                    <TextBlock Text="A tidy folder in three clicks." HorizontalAlignment="Center" Margin="0,6,0,0" />
+                    <TextBlock Classes="label" Text="Created by Ashok Kumar Venkatesan" HorizontalAlignment="Center" />
+                    <Button Classes="btn primary" Content="Close" HorizontalAlignment="Center" Margin="0,12,0,0"
+                            Command="{Binding CloseAboutCommand}" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

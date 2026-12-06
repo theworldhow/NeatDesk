@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{4B56CD00-8745-4330-A18E-A5E58A83F231}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NeatDesk.Core", "src\NeatDesk.Core\NeatDesk.Core.csproj", "{F6C135BF-303F-405F-A3C7-067F334F83C2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NeatDesk.App", "src\NeatDesk.App\NeatDesk.App.csproj", "{BCBB2B94-549E-43C3-8C15-2C8A96C7030F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{CC63E3DF-5F19-4A4F-A85D-50206419CE71}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NeatDesk.Core.Tests", "tests\NeatDesk.Core.Tests\NeatDesk.Core.Tests.csproj", "{36C9F185-4FB4-420F-97E6-4AFEB1D3BE46}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NeatDesk.Mac", "src\NeatDesk.Mac\NeatDesk.Mac.csproj", "{DA6CA1CA-3570-4894-B56A-0D909CDA180D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F6C135BF-303F-405F-A3C7-067F334F83C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F6C135BF-303F-405F-A3C7-067F334F83C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F6C135BF-303F-405F-A3C7-067F334F83C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F6C135BF-303F-405F-A3C7-067F334F83C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCBB2B94-549E-43C3-8C15-2C8A96C7030F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCBB2B94-549E-43C3-8C15-2C8A96C7030F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCBB2B94-549E-43C3-8C15-2C8A96C7030F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCBB2B94-549E-43C3-8C15-2C8A96C7030F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{36C9F185-4FB4-420F-97E6-4AFEB1D3BE46}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36C9F185-4FB4-420F-97E6-4AFEB1D3BE46}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{36C9F185-4FB4-420F-97E6-4AFEB1D3BE46}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36C9F185-4FB4-420F-97E6-4AFEB1D3BE46}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA6CA1CA-3570-4894-B56A-0D909CDA180D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA6CA1CA-3570-4894-B56A-0D909CDA180D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA6CA1CA-3570-4894-B56A-0D909CDA180D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA6CA1CA-3570-4894-B56A-0D909CDA180D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{F6C135BF-303F-405F-A3C7-067F334F83C2} = {4B56CD00-8745-4330-A18E-A5E58A83F231}
+		{BCBB2B94-549E-43C3-8C15-2C8A96C7030F} = {4B56CD00-8745-4330-A18E-A5E58A83F231}
+		{36C9F185-4FB4-420F-97E6-4AFEB1D3BE46} = {CC63E3DF-5F19-4A4F-A85D-50206419CE71}
+		{DA6CA1CA-3570-4894-B56A-0D909CDA180D} = {4B56CD00-8745-4330-A18E-A5E58A83F231}
+	EndGlobalSection
+EndGlobal

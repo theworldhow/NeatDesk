@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>NeatDesk</string>
+    <key>CFBundleDisplayName</key>
+    <string>NeatDesk</string>
+    <key>CFBundleIdentifier</key>
+    <string>io.github.theworldhow.neatdesk</string>
+    <key>CFBundleVersion</key>
+    <string>__VERSION__</string>
+    <key>CFBundleShortVersionString</key>
+    <string>__VERSION__</string>
+    <key>CFBundleExecutable</key>
+    <string>NeatDesk</string>
+    <key>CFBundleIconFile</key>
+    <string>NeatDesk.icns</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>12.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSHumanReadableCopyright</key>
+    <string>© 2026 Ashok Kumar Venkatesan. MIT License.</string>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>NeatDesk organizes the folders you choose, such as your Desktop.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>NeatDesk organizes the folders you choose, such as Documents.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>NeatDesk organizes the folders you choose, such as Downloads.</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>NeatDesk organizes the folders you choose on external drives.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>NeatDesk organizes the folders you choose on network shares.</string>
+</dict>
+</plist>

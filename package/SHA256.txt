@@ -1,0 +1,3 @@
+3c18e896ed8f238bc077f9a0ac39775ce4623567e93fb59548b3e3cc219cc4bd  NeatDesk-1.0.0-mac-arm64.dmg
+cacf539a4b4deec01f179d69eca95a97cde223f21802c1ee48cfb9ac415a1452  NeatDesk-1.0.0-mac-x64.dmg
+2dfeb49b8d4e99d773a547c48b39b0b11ca81132efafdbf3efa839de9ee5ddc6  NeatDesk-1.0.0.zip
